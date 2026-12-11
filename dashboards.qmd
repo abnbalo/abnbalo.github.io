@@ -1,0 +1,41 @@
+---
+title: "Live Dashboards"
+subtitle: "Interactive dashboards published on Tableau Public and Looker Studio. Explore the data yourself."
+---
+
+<!--
+HOW TO ADD A DASHBOARD
+Tableau Public: open your viz → Share → copy the link, then put it in the iframe src below
+  and add ?:showVizHome=no&:embed=true to the end.
+Looker Studio: File → Embed report → enable embedding → copy the embed URL into the iframe src.
+-->
+
+## Tableau Public
+
+::: {.callout-note appearance="simple"}
+Add your Tableau Public link to show the dashboard here. See the comment at the top of `dashboards.qmd`.
+:::
+
+```{=html}
+<!-- Replace the src with your Tableau Public URL, then delete the callout above -->
+<!--
+<iframe src="https://public.tableau.com/views/YOUR_WORKBOOK/YOUR_SHEET?:showVizHome=no&:embed=true"
+        width="100%" height="720" style="border:0;border-radius:12px" loading="lazy" allowfullscreen></iframe>
+-->
+```
+
+## Looker Studio
+
+::: {.callout-note appearance="simple"}
+Add your Looker Studio embed link to show the report here.
+:::
+
+```{=html}
+<!--
+<iframe src="https://lookerstudio.google.com/embed/reporting/YOUR_REPORT_ID/page/YOUR_PAGE_ID"
+        width="100%" height="720" style="border:0;border-radius:12px" loading="lazy" allowfullscreen
+        sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+-->
+```
+
+More on my [Tableau Public profile](https://public.tableau.com/app/profile/abdulrahman.balogun).

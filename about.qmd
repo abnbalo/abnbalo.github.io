@@ -1,0 +1,36 @@
+---
+title: "About me"
+about:
+  template: trestles
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com/abnbalo
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/abdulrahman-balogun-48014977
+    - icon: bar-chart-line
+      text: Tableau Public
+      href: https://public.tableau.com/app/profile/abdulrahman.balogun
+    - icon: envelope
+      text: Email
+      href: mailto:abnbalo@gmail.com
+---
+
+I'm **Abdulrahman Balogun**, a data professional who works across the full data lifecycle: engineering, analysis, data science and AI-driven automation.
+
+Most data problems don't fit neatly into one job title. A useful dashboard needs a trustworthy pipeline behind it; a good model needs clean features and someone who understands the business question; an automation is only as good as the data it acts on. I like owning that whole chain, designing pipelines that move and validate data, analysing it to find what matters, modelling it when prediction adds value, and automating the steps that shouldn't need a human.
+
+I'm happiest when work is **reproducible and explained**. That's why my case studies are written in Quarto with the code alongside the results, and why my dashboards are public so anyone can explore the numbers themselves.
+
+### Toolkit
+
+**Languages:** Python, SQL, Bash
+**Engineering:** Airflow, dbt, Spark, Docker, GitHub Actions, cloud data warehouses
+**Analysis & BI:** pandas, Tableau, Looker Studio, Power BI, Excel
+**Data science:** scikit-learn, statsmodels, Jupyter, Quarto
+**AI & automation:** LLM APIs, FastAPI, workflow automation tools
+
+### Currently
+
+Open to roles and freelance work in data engineering, analytics and AI automation. The best way to reach me is by [email](mailto:abnbalo@gmail.com) or [LinkedIn](https://www.linkedin.com/in/abdulrahman-balogun-48014977).

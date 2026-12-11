@@ -1,0 +1,87 @@
+---
+title: "Retail Expansion Analysis"
+description: "A retailer that grew from one London store to 680 across the UK in a year: cleaned the data, found what drives profit, built a 12-panel Tableau dashboard and a sales-from-marketing regression model."
+date: 2026-11-15
+image: thumbnail.svg
+categories:
+  - Data Analysis
+  - Data Science
+  - Python
+  - Tableau
+  - Regression
+---
+
+## The problem
+
+An electronics retailer expanded from a single London store to a national estate in one year. The business wanted to know how the new estate was performing: which stores and products were driving results, which were losing money, what did and didn't predict profit, and whether marketing spend could be used to forecast sales.
+
+## Data
+
+- **Store data:** 693 rows × 25 columns covering location, size, staff, opening hours, top-selling product, quarterly sales, overheads and profit.
+- **Marketing record:** 24 months of marketing budget against sales.
+
+## Approach
+
+```
+Raw Excel ──▶ Profiling & integrity checks ──▶ Cleaning (pandas) ──▶ Analysis ──▶ Tableau dashboard
+                                                                     └──▶ Linear regression (scikit-learn)
+```
+
+**1. Cleaning and validation.** Profiling turned up two problems:
+
+- **13 duplicate store records**, including one store entered six times. Left in, they would have overstated sales by **£150.5m**. After removing them, **680 stores** remained, each one unique and checked.
+- **Inconsistent product names** (for example `TV'S`, `tablet`, and labels with extra spaces), which I merged into six clean categories.
+
+I also confirmed that the four quarters added up to total sales and that profit equalled sales minus overheads for every store, so the numbers could be trusted.
+
+```python
+dupes = df[df.duplicated(subset=["Store #"], keep=False)]
+df = df.drop_duplicates()
+df["Top selling product"] = (df["Top selling product"].str.strip()
+    .replace({"TV'S": "TVs", "tablet": "Tablets"}))
+assert (df[[f"Store Sales (Q{q}) £" for q in range(1, 5)]].sum(axis=1) == df["Total sales (£)"]).all()
+```
+
+**2. Analysis.** I ranked stores by sales and profit, flagged the stores losing money, compared product categories, followed sales quarter by quarter, and tested which factors were linked to performance.
+
+**3. Modelling.** I fitted a linear regression of monthly sales on marketing budget using the 24-month record.
+
+## Results
+
+| Metric | Value |
+|---|---:|
+| Stores (after cleaning) | 680 |
+| Chain sales | £7.06bn |
+| Chain profit | £5.14bn |
+| Profit margin | 72.9% |
+| Loss-making stores | 6 |
+
+- **London** is the flagship, with £38.8m in sales, more than twice the next best store.
+- **Six stores lose money**, among them Dewsbury, Acton and Islington. These are the first candidates for review.
+- **Headcount doesn't drive sales** (r = −0.02) and has a weak *negative* link with profit (r = −0.22).
+- **Store size and local population barely matter** (r = 0.04 and 0.07). Where a store sits seems to matter more than how big it is.
+- **Mobile phones and home electronics** lead the product mix, each selling over £1.5bn.
+- **Q3 was the breakout quarter** (£5.4bn of £7.06bn), as the new estate came online.
+::: {layout-ncol=2}
+![Top and bottom stores by sales](figs/fig1_top_bottom_sales.png)
+
+![Sales by top-selling product](figs/fig4_products.png)
+
+![Sales by quarter](figs/fig6_quarters.png)
+
+![Marketing budget vs sales regression](figs/fig8_regression.png)
+:::
+
+- **Marketing budget predicts sales strongly:** r = 0.972, R² = 0.945, mean absolute error ≈ £1.7m. Each extra £1 of budget is linked to about £1,964 more in sales.
+
+All of this went into a **12-panel interactive Tableau dashboard** (`Retail_Performance_Dashboard.twb` in the repo) and a written case study report.
+
+## What I'd do next
+
+- The budgets in the data ran from £763 to £15,698 a month. Forecasts for much bigger budgets go beyond that range, so I'd test them before relying on them and add other factors (seasonality, store count) to the model.
+- Find out *why* the six loss-making stores are losing money, for example overheads compared with similar stores nearby.
+- Publish the dashboard on Tableau Public so anyone can explore it.
+
+---
+
+**Code & data:** [github.com/abnbalo/Data-analytics-retail-expansion-analysis](https://github.com/abnbalo/Data-analytics-retail-expansion-analysis)

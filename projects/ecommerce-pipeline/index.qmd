@@ -1,0 +1,80 @@
+---
+title: "E-commerce Analytics Pipeline"
+description: "Raw extracts to executive dashboard: an orchestrated DuckDB warehouse with staging, star-schema marts, data-quality gates, RFM segmentation, cohort retention and channel ROI."
+date: 2026-08-25
+image: thumbnail.svg
+categories:
+  - Data Engineering
+  - Data Analysis
+  - Python
+  - SQL
+  - DuckDB
+---
+
+::: {.callout-note appearance="simple"}
+This project uses **synthetic data** created with a fixed random seed, so the numbers are examples rather than a real company's results. The pipeline itself is real and runs end to end.
+:::
+
+## The problem
+
+An online retailer needs one reliable way to get from messy source data to the numbers leadership uses for decisions: revenue, how healthy the customer base is, how well customers are kept, and whether marketing spend pays off. The data covers customers, orders, order items and ad spend over two years of trading.
+
+## Architecture
+
+```
+run_pipeline.py: orchestrator (runs each stage in order and stops on a failed test)
+
+Raw CSVs ──▶ Extract & load ──▶ Staging ──▶ [DQ gate] ──▶ Marts ──▶ [DQ gate] ──▶ Analysis ──▶ Dashboard + Deck
+             raw_* tables       stg_*                    dim / fct                 summary.json
+                                dedupe, clean, type      + RFM, cohort, channel
+```
+
+- **Extract & load:** source files are loaded unchanged into `raw_*` tables, so every later step can be re-run without fetching the data again.
+- **Staging:** one model per source table that removes duplicates, standardises values, sets data types and drops invalid rows.
+- **Marts:** a star schema (`dim_customers`, `dim_products`, `dim_date`, `fct_orders`, `fct_order_items`) with business tables on top: daily sales, channel performance, RFM segments, cohort retention and top products.
+- **Data-quality gates:** dbt-style tests (`not_null`, `unique`, `relationships`, `accepted_values`) run after staging and again after the marts. If a test fails, the run stops before any bad numbers reach a report.
+- **Single source of truth:** `analysis.py` writes every KPI once to `summary.json`, and both the dashboard and the deck read from that file, so they always agree.
+
+### Data issues found and fixed
+
+- About 12 customer rows were exact duplicates, left over from a source re-sync. They're removed in `stg_customers`.
+- Country names were written inconsistently ("UK", "U.K.", "United Kingdom"), so they're standardised.
+- About 1% of customers had no email. The gap is filled with a placeholder rather than dropping them, so customer counts stay correct.
+- 8 order items had zero quantity. They're filtered out and covered by a `non_negative` test.
+
+## Results
+
+| Metric | Value |
+|---|---:|
+| Revenue | £2.30m |
+| Profit | £1.33m |
+| Orders | 14,112 |
+| Average order value | £163.22 |
+| Customers | 3,000 |
+
+![](trend.png)
+
+![](channel_roi.png)
+
+- **Email and referral are the most efficient channels**, returning 307% and 162% ROI. **Paid search loses money** (−28%) and costs about £1,052 to win each customer.
+- **1,482 customers are At Risk or Lost**. Between them they have spent about £1.0m in the past.
+- **Only 17.5% of new customers order again in their first month**, the weakest point in the customer lifecycle.
+- **Recommendations to leadership:** move budget from paid search to email and referral, run a win-back campaign, prioritise the top-margin products, and fix the second-purchase journey before spending more on acquisition.
+
+## Moving to the cloud
+
+| This project | Production equivalent |
+|---|---|
+| DuckDB | Snowflake / BigQuery / Redshift |
+| CSVs in `data/raw/` | S3 / GCS landing zone via Fivetran or Airbyte |
+| SQL models in `src/transform/` | dbt project (`staging/`, `marts/`) |
+| `data_quality_tests.py` | dbt tests |
+| `run_pipeline.py` | Airflow / Prefect / Dagster DAG |
+| HTML dashboard | Power BI / Tableau / Looker |
+
+The layout of the pipeline stays the same in the cloud. Only the place where each stage runs changes.
+
+## What I'd do next
+
+- Replace first-touch attribution with a multi-touch model.
+- Move the SQL models into a dbt project and schedule the run with Airflow.

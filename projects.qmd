@@ -1,0 +1,14 @@
+---
+title: "Projects"
+subtitle: "Case studies across data engineering, analytics, data science and automation. Each one covers the problem, the approach, the results and the code."
+page-layout: full
+listing:
+  contents: projects/*/index.qmd
+  type: grid
+  grid-columns: 3
+  sort: "date desc"
+  categories: true
+  sort-ui: true
+  filter-ui: true
+  fields: [image, date, title, description, categories]
+---

@@ -1,0 +1,45 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Abdulrahman Balogun"
+  description: "Data Engineer · Data Analyst · Data Scientist · AI & Automation Engineer"
+  site-url: "https://abnbalo.github.io"
+  page-navigation: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: projects.qmd
+        text: Projects
+      - href: dashboards.qmd
+        text: Dashboards
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: "https://github.com/abnbalo"
+        aria-label: GitHub
+      - icon: linkedin
+        href: "https://www.linkedin.com/in/abdulrahman-balogun-48014977"
+        aria-label: LinkedIn
+      - icon: bar-chart-line
+        href: "https://public.tableau.com/app/profile/abdulrahman.balogun"
+        aria-label: Tableau Public
+      - icon: envelope
+        href: "mailto:abnbalo@gmail.com"
+        aria-label: Email
+  page-footer:
+    left: "© 2026 Abdulrahman Balogun"
+    right: "Built with [Quarto](https://quarto.org) · Hosted on GitHub Pages"
+
+format:
+  html:
+    theme:
+      light: [flatly, styles.scss]
+      dark: [darkly, styles.scss]
+    toc: false
+    smooth-scroll: true
+    code-copy: true
+    highlight-style: github

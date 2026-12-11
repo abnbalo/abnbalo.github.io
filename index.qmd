@@ -1,0 +1,57 @@
+---
+title: ""
+page-layout: full
+listing:
+  id: featured
+  contents: projects/*/index.qmd
+  type: grid
+  grid-columns: 3
+  sort: "date desc"
+  fields: [image, title, description, categories]
+  max-items: 3
+---
+
+::: {.hero}
+# Abdulrahman Balogun
+
+[Data Engineer · Data Analyst · Data Scientist · AI & Automation Engineer]{.roles}
+
+[I build the whole data journey, from the pipelines that move raw data reliably, to the analysis and models that make sense of it, to the automations that put insights to work without anyone lifting a finger. I care about clean, tested, reproducible work that a team can trust and build on.]{.lead}
+
+::: {.cta}
+[See my projects](projects.qmd){.btn .btn-primary}
+[Live dashboards](dashboards.qmd){.btn .btn-outline-primary}
+[GitHub](https://github.com/abnbalo){.btn .btn-outline-secondary}
+:::
+:::
+
+## What I do
+
+::: {.skill-grid}
+::: {.skill}
+#### Data Engineering
+ETL/ELT pipelines, data modelling, orchestration and data quality, built to run reliably at scale. *Python · SQL · Airflow · dbt · Spark · cloud warehouses*
+:::
+
+::: {.skill}
+#### Data Analysis
+Turning business questions into clear answers with exploratory analysis, KPIs and dashboards. *SQL · pandas · Tableau · Looker Studio · Power BI*
+:::
+
+::: {.skill}
+#### Data Science
+Statistical modelling, forecasting and machine learning, from feature engineering to evaluation. *scikit-learn · statsmodels · Jupyter · Quarto*
+:::
+
+::: {.skill}
+#### AI & Automation
+LLM-powered tools, workflow automation and APIs that remove repetitive work. *Python · LLM APIs · FastAPI · n8n / Zapier · GitHub Actions*
+:::
+:::
+
+## Featured projects
+
+:::{#featured}
+:::
+
+[All projects →](projects.qmd)

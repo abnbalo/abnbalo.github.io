@@ -1,0 +1,62 @@
+---
+title: "NLP Chatbot with Intent Recognition"
+description: "A Python chatbot that answers questions about AI and NLP: TF-IDF + linear SVM intent classifier, spaCy entity extraction and TextBlob sentiment, 96.9% intent accuracy."
+date: 2026-03-14
+image: thumbnail.svg
+categories:
+  - AI & Automation
+  - Data Science
+  - Python
+  - NLP
+  - scikit-learn
+---
+
+## The problem
+
+Build a working chatbot that understands questions about artificial intelligence and NLP and answers with relevant information. It should also be fast, easy to explain, and honest when it doesn't know the answer.
+
+## Data
+
+I put together an FAQ-style dataset of conversational patterns and responses, grouped into intents: greetings, explanations of AI and NLP, ethics, and technical definitions.
+
+## Approach
+
+```
+User input ──▶ Preprocess ──▶ TF-IDF ──▶ Linear SVM ──▶ intent + confidence
+                                                     │
+                     spaCy NER (entities) ◀──────────┤
+                     TextBlob (sentiment) ◀──────────┤
+                                                     ▼
+                         confidence ≥ 40% ? matched response : polite fallback
+```
+
+- **Preprocessing:** split text into words, lowercase it, remove stop-words, reduce words to their root form (lemmatisation) and strip special characters.
+- **Model:** a scikit-learn `Pipeline` of `TfidfVectorizer` and a linear `SVC` with probability estimates. I trained it on both the original and the preprocessed patterns so it copes with different phrasings.
+- **Extra NLP:** spaCy picks out the subject of a question (for example "AI" or "NLP"), and TextBlob scores the user's tone.
+- **Handling unknown questions:** if the model is less than 40% confident, the bot gives a fallback reply instead of guessing.
+
+```python
+self.pipeline = Pipeline([
+    ("tfidf", TfidfVectorizer()),
+    ("clf", SVC(probability=True, kernel="linear"))
+])
+X = patterns + preprocessed_patterns
+y = self.label_encoder.fit_transform(tags + tags)
+self.pipeline.fit(X, y)
+```
+
+## Results
+
+| Metric | Result |
+|---|---:|
+| Intent accuracy | **96.9%** (31 / 32 test cases) |
+| Average response time | **0.94 ms** |
+
+## Design choices
+
+I chose a linear SVM over a transformer such as BERT on purpose. On a small dataset focused on one topic, it is accurate, it can be explained, and it answers in under a millisecond without needing a GPU.
+
+## What I'd do next
+
+- Add memory of earlier messages so the bot can hold a multi-turn conversation.
+- Use an LLM to write more natural answers, while keeping intent matching as the safety layer.
