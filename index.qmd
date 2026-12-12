@@ -14,7 +14,7 @@ listing:
 ::: {.hero}
 # Abdulrahman Balogun
 
-[Data Engineer · Data Analyst · Data Scientist · AI & Automation Engineer]{.roles}
+[Full-Stack Data Professional · Data Engineering · Analytics · Data Science · AI]{.roles}
 
 [I build the whole data journey, from the pipelines that move raw data reliably, to the analysis and models that make sense of it, to the automations that put insights to work without anyone lifting a finger. I care about clean, tested, reproducible work that a team can trust and build on.]{.lead}
 
@@ -30,22 +30,22 @@ listing:
 ::: {.skill-grid}
 ::: {.skill}
 #### Data Engineering
-ETL/ELT pipelines, data modelling, orchestration and data quality, built to run reliably at scale. *Python · SQL · Airflow · dbt · Spark · cloud warehouses*
+ELT pipelines, star-schema data models, orchestration and automated data-quality gates, from raw extracts to trusted marts. *Python · SQL · DuckDB · GitHub Actions*
 :::
 
 ::: {.skill}
 #### Data Analysis
-Turning business questions into clear answers with exploratory analysis, KPIs and dashboards. *SQL · pandas · Tableau · Looker Studio · Power BI*
+Turning business questions into clear answers through data cleaning, exploratory analysis, KPIs, segmentation and dashboards. *SQL · pandas · Excel · Tableau*
 :::
 
 ::: {.skill}
 #### Data Science
-Statistical modelling, forecasting and machine learning, from feature engineering to evaluation. *scikit-learn · statsmodels · Jupyter · Quarto*
+Regression, classification and published research in NLP and graph machine learning, evaluated rigorously and fairly. *scikit-learn · SciPy · FinBERT · Graph Neural Networks*
 :::
 
 ::: {.skill}
 #### AI & Automation
-LLM-powered tools, workflow automation and APIs that remove repetitive work. *Python · LLM APIs · FastAPI · n8n / Zapier · GitHub Actions*
+NLP chatbots, APIs and automated workflows that turn models into tools people can use. *Python · spaCy · FastAPI · GitHub Actions*
 :::
 :::
 
