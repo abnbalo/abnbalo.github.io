@@ -20,7 +20,7 @@ about:
       href: mailto:abnbalo@gmail.com
 ---
 
-I'm **Abdulrahman Balogun**, a data professional who works across the full data lifecycle: engineering, analysis, data science and AI-driven automation.
+I'm **Abdulrahman Balogun**, a full-stack data professional and published researcher who works across the full data lifecycle: engineering, analysis, data science and AI-driven automation.
 
 Most data problems don't fit neatly into one job title. A useful dashboard needs a trustworthy pipeline behind it; a good model needs clean features and someone who understands the business question; an automation is only as good as the data it acts on. I like owning that whole chain, designing pipelines that move and validate data, analysing it to find what matters, modelling it when prediction adds value, and automating the steps that shouldn't need a human.
 
@@ -28,11 +28,12 @@ I'm happiest when work is **reproducible and explained**. That's why my case stu
 
 ### Toolkit
 
-**Languages:** Python, SQL, Bash
-**Engineering:** Airflow, dbt, Spark, Docker, GitHub Actions, cloud data warehouses
-**Analysis & BI:** pandas, Tableau, Looker Studio, Power BI, Excel
-**Data science:** scikit-learn, statsmodels, Jupyter, Quarto
-**AI & automation:** LLM APIs, FastAPI, workflow automation tools
+- **Languages:** Python, SQL, C#
+- **Data engineering:** DuckDB, ELT pipelines, star-schema modelling, data-quality testing, GitHub Actions
+- **Analysis & BI:** pandas, Excel, Tableau, matplotlib
+- **Data science & ML:** scikit-learn, SciPy, regression and classification, SHAP, fairness evaluation
+- **NLP & AI:** spaCy, TextBlob, BERT/FinBERT, graph neural networks (HAN), FastAPI
+- **Publishing:** Jupyter, Quarto, Git and GitHub
 
 ### Publications
 
