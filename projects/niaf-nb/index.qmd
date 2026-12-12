@@ -1,0 +1,72 @@
+---
+title: "NIAF-NB: NLP + Graph Neural Networks for Nigerian Retail Banking"
+description: "Research: a multimodal framework that fuses a Nigerian-adapted FinBERT with a heterogeneous graph attention network for churn prediction, credit risk scoring and anti-money-laundering detection across 1.53B transactions."
+date: 2026-06-12
+image: thumbnail.svg
+categories:
+  - Research
+  - Data Science
+  - AI & Automation
+  - NLP
+  - Graph ML
+  - Big Data
+  - Publication
+resources:
+  - Balogun-2026-WJARR-NIAF-NB.pdf
+---
+
+::: {.callout-note appearance="simple"}
+**Published research.** Balogun, A. (2026). Leveraging NLP and graph-based machine learning for behavioral and transactional big data analytics in the Nigerian retail banking sector. *World Journal of Advanced Research and Reviews*, 30(03), 963–973. [doi:10.30574/wjarr.2026.30.3.1651](https://doi.org/10.30574/wjarr.2026.30.3.1651)
+
+[Read the paper](https://doi.org/10.30574/wjarr.2026.30.3.1651){.btn .btn-primary .btn-sm} [Download PDF](Balogun-2026-WJARR-NIAF-NB.pdf){.btn .btn-outline-primary .btn-sm} [ORCID](https://orcid.org/0009-0004-5585-3059){.btn .btn-outline-secondary .btn-sm}
+
+Accepted 12 June 2026 · Open access (CC BY 4.0)
+:::
+
+## The problem
+
+Nigerian retail banking now creates huge amounts of data, but most banks still run rule-based systems and models that only read structured transaction tables. Those systems miss two strong signals:
+
+- **What customers say.** Chatbot messages, call notes and transaction narrations are often written in Nigerian Pidgin, for example *"abeg I wan close my account"*, which models trained on Western English don't understand.
+- **How money moves between people and accounts.** Informal savings groups (Ajo and Esusu) create circular payment patterns that look like money laundering, so rule-based AML systems end up with **92% false positives**.
+
+## Data
+
+Data came from **three tier-1 Nigerian commercial banks** over 12 months: about **1.53 billion transactions** and **102 million customer interactions**. It was shared under formal agreements with ethics approval and in line with Nigeria's Data Protection Act 2023. Every identifier was replaced with a SHA-256 hash before the data reached the research team. To prevent leakage, the data was split by time: the first six months for training, the next three for validation and the last three for testing.
+
+## The framework
+
+```
+Customer text ──▶ Nigerian FinBERT ──▶ semantic embedding (128-d) ─┐
+ (chat, calls,     (Pidgin-aware)                                  │
+  narrations)                                                      ├─▶ Joint Cross-Attention ──▶ gated fusion ──▶ Churn / Credit / AML
+Transactions ──▶ Heterogeneous graph ──▶ HAN ──▶ topological        │
+ (2.1M nodes,     Customer·Account·          embedding (128-d) ─────┘
+  1.53B edges)    Merchant·Device·Ajo group
+```
+
+1. **Nigerian FinBERT.** I took FinBERT and trained it further on 3.8 million Nigerian banking interactions (about 1.2 billion tokens), including normalisation of Pidgin terms. I then fine-tuned it to detect sentiment and intent (complaint, closure request, dispute and others).
+2. **Heterogeneous Graph Attention Network (HAN).** It models the banking network as four kinds of node and six kinds of link, including a new Ajo/Esusu group link, and uses five meta-paths. One of them is a two-hop transfer chain for spotting money-laundering "layering".
+3. **Joint Cross-Attention fusion.** Each view informs the other through two-way attention, and a learned gate decides how much weight to give each one. This lets the model see, for example, that a circular payment pattern is a legitimate savings group and not laundering.
+
+## Results
+
+| Task | Best baseline | NIAF-NB |
+|---|---:|---:|
+| Churn prediction (AUC-ROC) | 0.831 (XGBoost) | **0.967** |
+| Credit risk, thin-file customers (AUC-ROC) | 0.631 (XGBoost) | **0.887** |
+| AML detection (precision) | 0.08 (existing rule-based) | **0.71** |
+
+- **Anti-money laundering:** cuts false positives by about 90% and raises recall from 0.72 to 0.89. It correctly cleared **14,300 Ajo/Esusu transaction clusters** that the rule-based system had flagged.
+- **Credit for people with little history:** a 40% relative improvement for customers with less than six months of history, which could help bring more people into formal credit.
+- **Ablation:** taking out the graph module hurts AML and credit scoring most, and taking out the language module hurts churn most. Cross-attention beat both early and late fusion on every task.
+- **Fairness:** no demographic group fell more than 0.031 AUC-ROC below the overall result, and men and women scored about the same (0.962 vs 0.964).
+
+## Limitations and next steps
+
+- The language model covers English and Nigerian Pidgin only, so Yoruba, Igbo and Hausa are next.
+- The data came from tier-1 banks only. Next steps are testing on smaller banks and mobile money operators, and moving to real-time streaming AML.
+
+## Skills shown
+
+Big-data feature engineering · Transformer fine-tuning (BERT/FinBERT) · graph neural networks (HAN) · multimodal fusion · imbalanced classification (AUC-PR, DeLong and McNemar tests) · SHAP explainability · fairness auditing · research design and ethics

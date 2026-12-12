@@ -12,6 +12,9 @@ about:
     - icon: bar-chart-line
       text: Tableau Public
       href: https://public.tableau.com/app/profile/abdulrahman.balogun
+    - icon: journal-text
+      text: ORCID
+      href: https://orcid.org/0009-0004-5585-3059
     - icon: envelope
       text: Email
       href: mailto:abnbalo@gmail.com
@@ -30,6 +33,10 @@ I'm happiest when work is **reproducible and explained**. That's why my case stu
 **Analysis & BI:** pandas, Tableau, Looker Studio, Power BI, Excel
 **Data science:** scikit-learn, statsmodels, Jupyter, Quarto
 **AI & automation:** LLM APIs, FastAPI, workflow automation tools
+
+### Publications
+
+Balogun, A. (2026). [Leveraging NLP and graph-based machine learning for behavioral and transactional big data analytics in the Nigerian retail banking sector](projects/niaf-nb/index.qmd). *World Journal of Advanced Research and Reviews*, 30(03), 963–973. [doi:10.30574/wjarr.2026.30.3.1651](https://doi.org/10.30574/wjarr.2026.30.3.1651)
 
 ### Currently
 
