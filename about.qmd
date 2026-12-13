@@ -20,24 +20,53 @@ about:
       href: mailto:abnbalo@gmail.com
 ---
 
-I'm **Abdulrahman Balogun**, a full-stack data professional and published researcher who works across the full data lifecycle: engineering, analysis, data science and AI-driven automation.
+I'm **Abdulrahman Balogun**, a full-stack data professional and published researcher who has worked across the full data lifecycle for over ten years, for tier-1 banks, Bristol Myers Squibb and Sysco GB: engineering, analysis, data science and AI-driven automation.
 
 Most data problems don't fit neatly into one job title. A useful dashboard needs a trustworthy pipeline behind it; a good model needs clean features and someone who understands the business question; an automation is only as good as the data it acts on. I like owning that whole chain, designing pipelines that move and validate data, analysing it to find what matters, modelling it when prediction adds value, and automating the steps that shouldn't need a human.
 
 I'm happiest when work is **reproducible and explained**. That's why my case studies are written in Quarto with the code alongside the results, and why my dashboards are public so anyone can explore the numbers themselves.
 
+### Experience
+
+**Data Scientist / Researcher**, Independent Research, UK · *Nov 2025 – Present*\
+Built Python and SQL pipelines over 1.53 billion bank transactions and 102 million customer interactions, and trained NLP and graph neural network models for churn, credit risk and anti-money laundering. Published as sole author ([case study](projects/niaf-nb/index.qmd)).
+
+**Data Analyst**, Bristol Myers Squibb, Chester · *Jun 2022 – Sep 2025*\
+Digital Capability Management, Performance Analytics & Insights (IT). Built Tableau dashboards for leadership (BMS Leadership Team, Health of IT, Health of Knowledge, CARE survey analytics) and SLA metrics for service providers. Built Python NLP models that categorised ServiceNow incidents and surfaced recurring issues, and guided colleague analysts in using them. Automated database monitoring, introduced Tableau Writeback, and presented monthly and bi-annual insight reports to IT leadership.
+
+**Business Intelligence Analyst**, Sysco GB Limited (Brakes), Deeside · *Mar 2022 – Jun 2022*\
+Integrated SAP, Salesforce and SAP BW data into new sales data marts and automated regular data loads and reports.
+
+**Data Analytics Team Leader**, Fintrak Software Co. Ltd, Lagos · *2017 – 2022*\
+Built SQL Server data warehouses with SSIS and SSAS for tier-1 banks, automated a multi-source reporting pipeline (40% shorter reporting cycle), and led an analytics team.
+
+**Data Engineer**, Miniframe Integrated Technologies Ltd, Lagos · *2015 – 2017*\
+Designed SSIS ETL pipelines and enterprise data warehouse solutions with dimensional models.
+
+**Java Faculty**, Aptech Computer Education, Lagos · *2013 – 2015*\
+Taught the Advanced Diploma in Software Engineering: Java, Android, SQL Server and systems analysis.
+
 ### Toolkit
 
-- **Languages:** Python, SQL, C#
-- **Data engineering:** DuckDB, ELT pipelines, star-schema modelling, data-quality testing, GitHub Actions
-- **Analysis & BI:** pandas, Excel, Tableau, matplotlib
+- **Languages:** Python, SQL, T-SQL, R, C#
+- **Data engineering:** SSIS, SSAS, Azure Data Factory, Azure Synapse, Databricks, SQL Server, PostgreSQL, DuckDB, data warehousing and star-schema modelling, data-quality testing
+- **Analysis & BI:** Tableau (including Writeback), Power BI, Excel, pandas, matplotlib
 - **Data science & ML:** scikit-learn, SciPy, regression and classification, SHAP, fairness evaluation
 - **NLP & AI:** spaCy, TextBlob, BERT/FinBERT, graph neural networks (HAN), FastAPI
-- **Publishing:** Jupyter, Quarto, Git and GitHub
+- **Platforms & tools:** ServiceNow, SAP, Salesforce, Git and GitHub, Jira, Jupyter, Quarto
 
 ### Publications
 
 Balogun, A. (2026). [Leveraging NLP and graph-based machine learning for behavioral and transactional big data analytics in the Nigerian retail banking sector](projects/niaf-nb/index.qmd). *World Journal of Advanced Research and Reviews*, 30(03), 963–973. [doi:10.30574/wjarr.2026.30.3.1651](https://doi.org/10.30574/wjarr.2026.30.3.1651)
+
+### Education
+
+- **MSc Computer Science**, University of Ibadan, Nigeria · 2011 – 2013
+- **BSc Mathematics and Computer Science**, University of Port Harcourt, Nigeria · 2004 – 2009
+
+### Certifications
+
+SAP ERP Certified Professional (2015) · Microsoft MCSE, MCSA and MCP (2011) · Microsoft MCITP and MCTS (2010)
 
 ### Currently
 
