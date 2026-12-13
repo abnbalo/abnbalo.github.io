@@ -30,12 +30,12 @@ listing:
 ::: {.skill-grid}
 ::: {.skill}
 #### Data Engineering
-ELT pipelines, star-schema data models, orchestration and automated data-quality gates, from raw extracts to trusted marts. *Python · SQL · DuckDB · GitHub Actions*
+ELT pipelines, star-schema data models, orchestration and automated data-quality gates, from raw extracts to trusted marts. *SQL · Python · SSIS · Azure Data Factory · DuckDB*
 :::
 
 ::: {.skill}
 #### Data Analysis
-Turning business questions into clear answers through data cleaning, exploratory analysis, KPIs, segmentation and dashboards. *SQL · pandas · Excel · Tableau*
+Turning business questions into clear answers through data cleaning, exploratory analysis, KPIs, segmentation and dashboards. *SQL · pandas · Tableau · Power BI · Excel*
 :::
 
 ::: {.skill}
@@ -45,7 +45,7 @@ Regression, classification and published research in NLP and graph machine learn
 
 ::: {.skill}
 #### AI & Automation
-NLP chatbots, APIs and automated workflows that turn models into tools people can use. *Python · spaCy · FastAPI · GitHub Actions*
+NLP chatbots, APIs and automated workflows that turn models into tools people can use. *Python · spaCy · FastAPI · ServiceNow*
 :::
 :::
 
