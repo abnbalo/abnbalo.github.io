@@ -1,12 +1,13 @@
 ---
 title: "AI-Powered Text Analytics & Intelligence System (n8n)"
-description: "An n8n automation that sends a dataset to an AI model and emails stakeholders a 10-section executive dashboard report: summary, topic distribution, sentiment, data quality, risk, clustering and prioritised recommendations."
+description: "An n8n automation where you upload a dataset through a form, an AI agent (Google Gemini) analyses it, and stakeholders are emailed a 10-section executive dashboard report: summary, topic distribution, sentiment, data quality, risk, clustering and prioritised recommendations."
 date: 2026-12-09
 image: thumbnail.svg
 categories:
   - AI & Automation
   - n8n
   - LLM
+  - Google Gemini
   - Data Analysis
 ---
 
@@ -16,16 +17,15 @@ Turning raw survey or feedback data into a report that managers will actually re
 
 ## What I built
 
-An **n8n workflow** that:
+An **n8n workflow** with five steps:
 
-```
-Dataset ──▶ n8n workflow ──▶ AI analysis (LLM, structured prompt) ──▶ HTML report ──▶ Gmail to stakeholders
-```
+![The workflow in n8n](workflow.svg)
 
-1. **Takes in a dataset** (in this run, 49 travel-preference survey records).
-2. **Sends it to an AI model** with a structured prompt that asks for ten fixed sections, so every report has the same shape and can be compared over time.
-3. **Builds a formatted HTML report** with KPI cards, percentage bars and tables.
-4. **Emails it automatically** to stakeholders through the Gmail node.
+1. **On form submission:** someone uploads a dataset (an Excel file) through an n8n form, so anyone can run an analysis without touching the workflow.
+2. **Extract from File:** turns the XLSX file into rows of data (in this run, 49 travel-preference survey records).
+3. **Aggregate:** combines all the rows into one batch so the AI sees the whole dataset at once.
+4. **AI Agent (Google Gemini):** analyses the data using a structured prompt that asks for ten fixed sections, so every report has the same shape and can be compared over time. It returns the report as formatted HTML with KPI cards, percentage bars and tables.
+5. **Send a message (Gmail):** emails the finished report to stakeholders automatically.
 
 ### The 10-section report
 
@@ -57,10 +57,10 @@ The prompt tells the model to say what the data **can't** support rather than in
 
 ## Skills shown
 
-Workflow automation (n8n) · LLM prompt design for structured output · automated reporting · HTML email design · Gmail integration · survey and categorical data analysis
+Workflow automation (n8n) · AI agents with Google Gemini · LLM prompt design for structured output · automated reporting · HTML email design · Gmail integration · survey and categorical data analysis
 
 ## What I'd do next
 
 - **Add a validation step** that recalculates the headline numbers in code before the AI writes the report. In one run the "individual travel" figure (57%) didn't match the "travel alone" breakdown (45%). Checking the numbers in code would catch differences like that.
 - **Schedule it** to run automatically (for example weekly), and store each report so trends can be compared over time.
-- **Connect it to live sources** such as Google Forms or a database, instead of a dataset loaded by hand.
+- **Connect it to live sources** such as a database or Google Sheets, alongside the upload form.
