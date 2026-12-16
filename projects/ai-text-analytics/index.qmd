@@ -1,0 +1,66 @@
+---
+title: "AI-Powered Text Analytics & Intelligence System (n8n)"
+description: "An n8n automation that sends a dataset to an AI model and emails stakeholders a 10-section executive dashboard report: summary, topic distribution, sentiment, data quality, risk, clustering and prioritised recommendations."
+date: 2026-12-09
+image: thumbnail.svg
+categories:
+  - AI & Automation
+  - n8n
+  - LLM
+  - Data Analysis
+---
+
+## The problem
+
+Turning raw survey or feedback data into a report that managers will actually read takes hours: summarising it, checking its quality, grouping themes, flagging risks and writing recommendations. I wanted that whole step to run automatically and land in a stakeholder's inbox, ready to act on.
+
+## What I built
+
+An **n8n workflow** that:
+
+```
+Dataset ──▶ n8n workflow ──▶ AI analysis (LLM, structured prompt) ──▶ HTML report ──▶ Gmail to stakeholders
+```
+
+1. **Takes in a dataset** (in this run, 49 travel-preference survey records).
+2. **Sends it to an AI model** with a structured prompt that asks for ten fixed sections, so every report has the same shape and can be compared over time.
+3. **Builds a formatted HTML report** with KPI cards, percentage bars and tables.
+4. **Emails it automatically** to stakeholders through the Gmail node.
+
+### The 10-section report
+
+| # | Dashboard | What it covers |
+|---|---|---|
+| 1 | Executive Summary | Headline KPIs and key findings |
+| 2 | Topic Distribution | Breakdown of the main categories |
+| 3 | Emotion & Sentiment | Sentiment where free text exists |
+| 4 | Response Quality | Completeness, clarity and relevance |
+| 5 | Empathy | Tone of conversational data |
+| 6 | Risk & Safety | Flagged records and sensitive data |
+| 7 | Text Analytics | Frequent keywords and field statistics |
+| 8 | Topic Clustering | Segments and the behaviour behind them |
+| 9 | Recommendations | Issue, evidence, action and priority |
+| 10 | Model Evaluation | Precision, recall and F1 when model outputs are supplied |
+
+## Example output: travel survey (49 records)
+
+- **Berlin was the top destination (55%)**, ahead of the Maldives (45%).
+- **Car hire was the most popular way to travel**, used by 63% of travellers.
+- **Most people travelled alone (45%)**, then with family (35%) or friends (20%).
+- **Interest peaked** in March, April and July.
+- **It found three segments:** solo travellers who hire cars (45%), family groups (35%), and friends using public transport (20%).
+- **Its recommendations:** create a "solo traveller" safety and social package (high priority), and promote public transport for trips to Berlin (medium priority).
+
+### Built to be honest about its limits
+
+The prompt tells the model to say what the data **can't** support rather than invent it. On this survey, which had multiple-choice answers rather than free text, the report correctly said that sentiment and empathy scores couldn't be calculated, and that no model metrics were available. It also ends with a note that the findings should be reviewed before anyone acts on them.
+
+## Skills shown
+
+Workflow automation (n8n) · LLM prompt design for structured output · automated reporting · HTML email design · Gmail integration · survey and categorical data analysis
+
+## What I'd do next
+
+- **Add a validation step** that recalculates the headline numbers in code before the AI writes the report. In one run the "individual travel" figure (57%) didn't match the "travel alone" breakdown (45%). Checking the numbers in code would catch differences like that.
+- **Schedule it** to run automatically (for example weekly), and store each report so trends can be compared over time.
+- **Connect it to live sources** such as Google Forms or a database, instead of a dataset loaded by hand.
