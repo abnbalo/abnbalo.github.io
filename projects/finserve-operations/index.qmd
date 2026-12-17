@@ -1,0 +1,85 @@
+---
+title: "Banking Operations Analytics & Automated Reporting"
+description: "An automated BI system for a financial services operation: CSV, Excel and SQL sources validated by 25 rules into a DuckDB star schema, one governed KPI layer, three stakeholder dashboards and a self-writing weekly performance report."
+date: 2026-12-17
+image: thumbnail.svg
+categories:
+  - Business Intelligence
+  - Data Engineering
+  - Automation
+  - Python
+  - SQL
+  - DuckDB
+---
+
+::: {.callout-note appearance="simple"}
+This project uses **synthetic data** for a fictional company, FinServe Solutions, created with a fixed random seed. The numbers are examples rather than a real bank's results. The pipeline, SQL and reporting are real and run end to end. [Code and documentation on GitHub](https://github.com/abnbalo/financial-operations-analytics-automation).
+:::
+
+## The problem
+
+FinServe processes payments, card transactions, loan repayments and refunds across five regions, with twenty departments doing the work. Its weekly performance pack was put together by hand from six system exports. Management raised seven problems: manual reporting, growing processing delays, costs that were hard to track, departments reporting different numbers for the same KPI, no timely view of performance, slow complaint resolution, and duplicates and gaps in the data.
+
+## What I built
+
+```
+Sources                     run_pipeline.py (scheduled weekly)                        Outputs
+SQLite core system ──┐      Extract  ─▶ Clean ─▶ Validate ─▶ Transform ─▶ Load ─▶     DuckDB star schema + KPI views
+CRM export (CSV)    ─┤      (CSV, Excel,  (dates,   (25 rules:  (SLA flags,  (PK/FK    Tableau-ready extracts
+Payments + weekly   ─┼──▶    SQL)         codes,    reject /    resolution   enforced) Weekly report (MD + HTML)
+  batch (CSV)        │                    categories) correct /  time, keys)            Quarantined records + reasons
+Case mgmt (CSV)     ─┤                                flag)                             Run logs, JSONL, benchmarks
+Finance (Excel)     ─┤
+Exceptions (CSV)    ─┘
+```
+
+- **Automated ETL** in Python/pandas that picks up each new weekly batch, cleans and validates it, loads the warehouse and archives the batch only after a successful run. A KNIME build guide maps every step to visual workflow nodes.
+- **25 documented validation rules.** Every record that is removed, rejected, corrected or flagged is logged with its rule ID and run ID, so nothing disappears silently. One rule reflects a real business subtlety: negative amounts are valid for refunds, so they're only rejected on other transaction types.
+- **A single KPI layer** of SQL views that the report, dashboards and Tableau extracts all read, so departments can't report different numbers for the same measure.
+- **13 analytical SQL queries** using CTEs, window functions, `ROLLUP`, correlated subqueries and a gaps-and-islands query for consecutive months below target. Ten post-load assertions independently test the result.
+- **Three dashboards** for three audiences: executive performance, operational efficiency (including a department × month SLA heatmap) and customer service.
+- **An automated weekly report** that recalculates KPIs, compares them with the previous week and the 13-week average, lists departments missing their targets, and writes insights and recommendations.
+- **Full documentation**: business requirements, stakeholder matrix, technical specification, data dictionary, ETL workflow, operating procedure, data-quality report, executive summary, and a stakeholder change request taken from assessment through to testing.
+
+## Data issues found and handled
+
+Each run processes about 134,000 source rows and deals with 14,146 data-quality issues:
+
+- **816 re-sent duplicate payment records** would otherwise have overstated volume by about 0.8%.
+- **10,611 inconsistent status and channel values** (`COMPLETE`, `success`, `mobile app` …) are mapped to a controlled list.
+- **139 negative amounts on non-refund transactions**, plus impossible and future dates, are quarantined for review rather than "fixed".
+- **399 missing department codes** are recovered from the processing employee's department.
+- **28 service requests resolved before they were opened** are kept for volume but excluded from SLA figures, so they don't flatter compliance.
+
+## What the analysis found
+
+![](north_region.png)
+
+- **One region was failing.** North fails 4.3% of transactions, 2.4 times the rest of the company. Its processing time rose 48% in a year, and 60% of its exceptions since June are system timeouts (26% before). That points to the platform rather than the team.
+
+![](service_sla.png)
+
+- **An average was hiding a team.** Company service SLA met its 90% target every month in 2026 (90–94%), but Customer Service – West missed its 90% target every month. It only showed up once a stakeholder change request broke SLA down by team.
+- **SLA breaches drive dissatisfaction.** When a request is resolved within SLA, 91% of customers are satisfied. When the SLA is missed that falls to 39%, and to 10% if the case is also escalated.
+- **Unit costs are falling.** Volume grew 23% year on year and operating cost 9%. Third-party services (+18%) and technology (+16%) are the cost lines to watch.
+
+## Results
+
+| | |
+|---|---:|
+| Full weekly run (extract to report) | ≈ 3 seconds |
+| Source rows processed per run | 134,105 |
+| Data-quality issues handled per run | 14,146 |
+| Records quarantined with a reason | 348 |
+| Post-load assertions passing | 10 / 10 |
+| Reproducible from seed | identical outputs on re-run |
+
+## Tools
+
+Python · pandas · SQL · DuckDB (PostgreSQL-compatible) · SQLite · Excel · D3 dashboards · Tableau Public build guide · KNIME build guide · Windows Task Scheduler / cron · Git
+
+## What I'd do next
+
+- Build the dashboards in Tableau Public from the same extracts, and the ETL as a KNIME workflow, and reconcile both against the Python output.
+- Add an automated alert when a region's daily failure rate passes the 2.5% target.
+- Move to incremental loading keyed on week once volumes reach tens of millions of rows.

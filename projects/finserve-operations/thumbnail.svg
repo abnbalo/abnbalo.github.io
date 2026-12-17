@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0b1220"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<g fill="#fff" fill-opacity=".16"><rect x="470" y="250" width="34" height="90" rx="4"/><rect x="520" y="225" width="34" height="115" rx="4"/><rect x="570" y="205" width="34" height="135" rx="4"/><rect x="620" y="215" width="34" height="125" rx="4"/><rect x="670" y="180" width="34" height="160" rx="4"/></g>
+<polyline points="470,190 530,180 590,170 650,140 710,105" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+<text x="60" y="140" font-family="Inter,Arial,sans-serif" font-size="96" font-weight="800" fill="#fff">BI</text>
+<text x="60" y="390" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="600" fill="#fff" fill-opacity=".9">Banking Operations Analytics</text>
+</svg>
