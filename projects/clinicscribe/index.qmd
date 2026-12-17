@@ -1,0 +1,90 @@
+---
+title: "ClinicScribe: Ambient AI Scribe for UK General Practice"
+description: "A cross-platform clinical AI assistant that listens to a GP consultation (with consent), structures it into a 13-section record, raises red-flag prompts, suggests SNOMED CT codes and drafts the referral, patient letter and clinical note for the GP to approve."
+date: 2026-12-15
+image: thumbnail.svg
+categories:
+  - AI & Automation
+  - NLP
+  - Healthcare
+  - TypeScript
+  - Python
+  - LLM
+---
+
+::: {.callout-note appearance="simple"}
+An MVP built and tested with **fictional patient data only**. It is not a registered medical device, and the patient shown below is a built-in demo case.
+:::
+
+## The problem
+
+GPs spend a large share of each 10-minute appointment typing notes and writing letters instead of looking at the patient. Ambient "AI scribe" tools can help, but in the NHS they need to be **safe**, **private** and **affordable** for small practices. Above all, the GP has to stay in charge of what goes into the record.
+
+## What I built
+
+ClinicScribe listens to the consultation (once the patient has agreed), builds a structured record from it, and drafts three documents: a **referral letter**, a **plain-English letter to the patient** and a **consultation note** for the clinical record. The GP can edit everything, every change is saved as a new version, and nothing goes out until the GP approves it.
+
+![Review screen: patient details with NHS number validation, the referral decision, and the 13-section consultation record (fictional demo patient)](review.jpg)
+
+```
+Consent ──► Capture ─────────────────► Transcript ──► Analyse ────────────────► Review ──► Letters ──► Approve / export
+(logged)    live captions, recording   GP/patient     rules engine (always)      edit all    referral    EMIS/SystmOne,
+            or paste                   speakers       + AI (optional,            sections    patient     Word, PDF
+                                                      pseudonymised)                         note        (versioned)
+```
+
+### How it works
+
+- **Consent first:** recording stays disabled until the GP confirms the patient has agreed, and the time of consent is logged.
+- **Three ways to capture:** live captions in the browser, a full audio recording sent for transcription that separates the GP's voice from the patient's, or pasted or dictated text.
+- **A rules engine that works offline:**
+  - picks out patient details, medications, allergies and history
+  - checks NHS numbers are valid (Modulus 11)
+  - sorts every sentence into the **13 standard UK consultation sections** (presenting complaint, history, ideas/concerns/expectations, past history, drugs, allergies, family and social history, systems review, examination, assessment, plan, safety-netting)
+  - suggests **SNOMED CT** codes
+  - decides whether a referral is needed, to which service and how urgently
+- **A built-in safety net:** fixed red-flag rules (suspected cancer under NICE NG12, possible heart attack, brain bleed, cauda equina, sepsis, stroke, suicide risk, safeguarding) are always shown, quoting the patient's own words as evidence, even when the AI is switched on.
+- **AI that keeps patients private:** before anything is sent to an AI model, names, NHS numbers, dates of birth and addresses are swapped for placeholders, then put back locally afterwards.
+
+![Drafted referral letter: urgent suspected-cancer pathway, with versioning, a placeholder check before approval, and export to Word or PDF](letter.jpg)
+
+### Free and private by default
+
+| Job | Free, self-hosted | Paid option |
+|---|---|---|
+| Writing notes and letters | **Ollama** (Llama 3.1 8B) | Claude |
+| Transcription | **Whisper** (faster-whisper) | Deepgram |
+| Telling GP and patient apart | **pyannote** speaker separation | Deepgram |
+
+The whole system can run on a practice's own server, so consultation data never leaves the building and there's no subscription to pay.
+
+## Architecture
+
+One TypeScript codebase that runs in four places:
+
+| Part | Technology |
+|---|---|
+| Shared clinical engine | TypeScript, no dependencies, works offline, unit-tested |
+| Cloud API | Node.js, Express 5, SQLite with **AES-256-GCM encryption** of every record, audit log, automatic data deletion after a set period |
+| Web app | React 19 and Vite, installable as a web app |
+| Desktop | Electron for Windows, macOS and Linux, with a hotkey to start and stop listening |
+| Mobile | Capacitor apps for iOS and Android, built automatically by GitHub Actions |
+| Transcription service | Python, FastAPI, faster-whisper, pyannote |
+
+The project has **18 automated tests** (clinical engine, API and AI providers), plus type-checking and a build on every push through GitHub Actions, and it ships with Docker Compose.
+
+## Designed for NHS compliance
+
+The project includes a compliance roadmap based on NHS England and MHRA guidance on ambient voice technology. It covers medical device registration, clinical safety standards (DCB0129 and DCB0160), NHS assurance (DTAC and DSPT), data protection (DPIA and UK GDPR), NHS login (CIS2), and connecting to GP systems (GP Connect / IM1 for EMIS and SystmOne) and the e-Referral Service.
+
+## Skills shown
+
+Clinical NLP and rules engines · LLM integration (Claude and Ollama) · privacy engineering (pseudonymisation, encryption, audit) · speech-to-text and speaker separation (Whisper, pyannote) · full-stack TypeScript (React, Express) · cross-platform apps (Electron, Capacitor) · Python (FastAPI) · Docker and CI/CD · healthcare data standards (SNOMED CT, NHS number, NICE NG12)
+
+## What's next
+
+Pilot-ready NHS login and multi-user practices, live speaker labels during transcription, writing notes straight back into EMIS and SystmOne, sending referrals through e-RS, and having a clinician check every red-flag rule.
+
+---
+
+**Code:** private repository, available on request.
