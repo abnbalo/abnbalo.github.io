@@ -13,7 +13,7 @@ categories:
 ---
 
 ::: {.callout-note appearance="simple"}
-This project uses **synthetic data** for a fictional company, FinServe Solutions, created with a fixed random seed. The numbers are examples rather than a real bank's results. The pipeline, SQL and reporting are real and run end to end. [Code and documentation on GitHub](https://github.com/abnbalo/financial-operations-analytics-automation). · [Interactive dashboards on Tableau Public](https://public.tableau.com/app/profile/abdulrahman.balogun/viz/FinServeOperationsPerformanceSyntheticData/A-ExecutivePerformance).
+This project uses **synthetic data** for a fictional company, FinServe Solutions, created with a fixed random seed. The numbers are examples rather than a real bank's results. The pipeline, SQL and reporting are real and run end to end. [Code and documentation on GitHub](https://github.com/abnbalo/financial-operations-analytics-automation) · [Interactive dashboards on Tableau Public](https://public.tableau.com/app/profile/abdulrahman.balogun/viz/FinServeOperationsPerformanceSyntheticData/A-ExecutivePerformance).
 :::
 
 ## The problem
