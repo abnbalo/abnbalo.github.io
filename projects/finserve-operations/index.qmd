@@ -13,7 +13,7 @@ categories:
 ---
 
 ::: {.callout-note appearance="simple"}
-This project uses **synthetic data** for a fictional company, FinServe Solutions, created with a fixed random seed. The numbers are examples rather than a real bank's results. The pipeline, SQL and reporting are real and run end to end. [Code and documentation on GitHub](https://github.com/abnbalo/financial-operations-analytics-automation).
+This project uses **synthetic data** for a fictional company, FinServe Solutions, created with a fixed random seed. The numbers are examples rather than a real bank's results. The pipeline, SQL and reporting are real and run end to end. [Code and documentation on GitHub](https://github.com/abnbalo/financial-operations-analytics-automation). · [Interactive dashboards on Tableau Public](https://public.tableau.com/app/profile/abdulrahman.balogun/viz/FinServeOperationsPerformanceSyntheticData/A-ExecutivePerformance).
 :::
 
 ## The problem
@@ -37,7 +37,7 @@ Exceptions (CSV)    ─┘
 - **25 documented validation rules.** Every record that is removed, rejected, corrected or flagged is logged with its rule ID and run ID, so nothing disappears silently. One rule reflects a real business subtlety: negative amounts are valid for refunds, so they're only rejected on other transaction types.
 - **A single KPI layer** of SQL views that the report, dashboards and Tableau extracts all read, so departments can't report different numbers for the same measure.
 - **13 analytical SQL queries** using CTEs, window functions, `ROLLUP`, correlated subqueries and a gaps-and-islands query for consecutive months below target. Ten post-load assertions independently test the result.
-- **Three dashboards** for three audiences: executive performance, operational efficiency (including a department × month SLA heatmap) and customer service.
+- **Three dashboards on [Tableau Public](https://public.tableau.com/app/profile/abdulrahman.balogun/viz/FinServeOperationsPerformanceSyntheticData/A-ExecutivePerformance)** for three audiences: executive performance, operational efficiency (including a department × month SLA heatmap) and customer service.
 - **An automated weekly report** that recalculates KPIs, compares them with the previous week and the 13-week average, lists departments missing their targets, and writes insights and recommendations.
 - **Full documentation**: business requirements, stakeholder matrix, technical specification, data dictionary, ETL workflow, operating procedure, data-quality report, executive summary, and a stakeholder change request taken from assessment through to testing.
 
@@ -76,10 +76,10 @@ Each run processes about 134,000 source rows and deals with 14,146 data-quality 
 
 ## Tools
 
-Python · pandas · SQL · DuckDB (PostgreSQL-compatible) · SQLite · Excel · D3 dashboards · Tableau Public build guide · KNIME build guide · Windows Task Scheduler / cron · Git
+Python · pandas · SQL · DuckDB (PostgreSQL-compatible) · SQLite · Excel · Tableau Public · D3 dashboards · KNIME build guide · Windows Task Scheduler / cron · Git
 
 ## What I'd do next
 
-- Build the dashboards in Tableau Public from the same extracts, and the ETL as a KNIME workflow, and reconcile both against the Python output.
+- Rebuild the ETL as a KNIME workflow and reconcile its output against the Python pipeline.
 - Add an automated alert when a region's daily failure rate passes the 2.5% target.
 - Move to incremental loading keyed on week once volumes reach tens of millions of rows.
